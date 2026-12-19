@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuuam0829-dot.github.io/benri-tools/sitemap.xml

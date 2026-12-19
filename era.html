@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和暦・西暦変換｜べんりツール集</title>
+<meta name="description" content="登録不要・無料で使える便利ツール集。文字数カウント、パスワード生成、割り勘計算、和暦・西暦変換、消費税計算、年齢計算、日数計算がブラウザだけで使えます。">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#1f2937;--sub:#6b7280;--line:#e5e7eb;--main:#2563eb;--mainText:#fff;--soft:#eff4ff}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--sub:#94a3b8;--line:#334155;--main:#60a5fa;--mainText:#0f172a;--soft:#172554}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:20px 16px 8px}
+h1{font-size:1.3rem;margin:0}
+.lead{max-width:760px;margin:0 auto;padding:0 16px 12px;color:var(--sub);font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tabs button{padding:10px 4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:.85rem;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--main);color:var(--mainText);border-color:var(--main);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{margin:0 0 4px;font-size:1.1rem}
+.card p.note{margin:0 0 14px;color:var(--sub);font-size:.85rem}
+label{display:block;font-size:.85rem;color:var(--sub);margin:12px 0 4px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit}
+textarea{min-height:180px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;color:var(--text);font-size:.95rem}
+.btn{margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:var(--main);color:var(--mainText);font-size:1rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--main);border:1px solid var(--main)}
+.result{margin-top:16px;padding:14px;background:var(--soft);border-radius:10px;font-size:1.05rem;word-break:break-all}
+.result strong{font-size:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stat span{display:block;font-size:.8rem;color:var(--sub)}
+.stat b{font-size:1.3rem}
+#themeBtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9rem}
+.ad{margin:14px 0;min-height:100px;text-align:center;overflow:hidden}
+.ad-label{display:block;font-size:.7rem;color:var(--sub);margin-bottom:4px}
+.aff{margin-top:16px}
+.aff h2{font-size:.95rem;margin:0 0 8px}
+.pr{display:inline-block;font-size:.7rem;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.aff a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:var(--text);text-decoration:none}
+.aff a b{display:block;color:var(--main)}
+.aff a span{font-size:.85rem;color:var(--sub)}
+.aff p{font-size:.75rem;color:var(--sub);margin:4px 0 0}
+footer{max-width:760px;margin:0 auto;text-align:center;color:var(--sub);font-size:.8rem;padding:0 16px 30px}
+footer details{text-align:left;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+footer summary{cursor:pointer;font-weight:700}
+footer a{color:var(--main)}
+[hidden]{display:none}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+<meta name="description" content="和暦・西暦変換が無料で使えるオンラインツール。登録不要。">
+<script>if(!location.hash)location.hash="era";</script>
+</head>
+<body>
+<header>
+  <h1>🧰 べんりツール集</h1>
+  <button id="themeBtn" type="button">🌙 ダーク</button>
+</header>
+<p class="lead">登録不要・無料。ツールに入力した内容は送信されず、あなたのブラウザの中だけで処理されます。</p>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="count" aria-selected="true">文字数カウント</button>
+    <button type="button" role="tab" data-tab="pass" aria-selected="false">パスワード生成</button>
+    <button type="button" role="tab" data-tab="split" aria-selected="false">割り勘計算</button>
+    <button type="button" role="tab" data-tab="era" aria-selected="false">和暦・西暦変換</button>
+    <button type="button" role="tab" data-tab="tax" aria-selected="false">消費税計算</button>
+    <button type="button" role="tab" data-tab="age" aria-selected="false">年齢計算</button>
+    <button type="button" role="tab" data-tab="days" aria-selected="false">日数計算</button>
+    <button type="button" role="tab" data-tab="unit" aria-selected="false">単位変換</button>
+    <button type="button" role="tab" data-tab="bmi" aria-selected="false">BMI計算</button>
+    <button type="button" role="tab" data-tab="qr" aria-selected="false">QRコード作成</button>
+    <button type="button" role="tab" data-tab="nencho" aria-selected="false">年末調整</button>
+  </div>
+
+  <!-- ▼ 広告枠（上）：広告コードを貼り付けたら、下の行の hidden を消してください -->
+  <div class="ad" id="adTop" hidden>
+    <span class="ad-label">広告</span>
+    <!-- ここに広告コードを貼り付け -->
+  </div>
+
+  <section class="card" id="tab-count">
+    <h2>文字数カウント</h2>
+    <p class="note">レポート、SNS投稿、応募書類の文字数チェックに。</p>
+    <textarea id="countText" placeholder="ここに文章を入力または貼り付け"></textarea>
+    <div class="stats">
+      <div class="stat"><span>文字数（全部）</span><b id="cAll">0</b></div>
+      <div class="stat"><span>空白・改行を除く</span><b id="cNoSpace">0</b></div>
+      <div class="stat"><span>行数</span><b id="cLines">0</b></div>
+      <div class="stat"><span>原稿用紙（400字）</span><b id="cPages">0</b> 枚</div>
+    </div>
+    <button class="btn ghost" type="button" id="countClear">クリア</button>
+  </section>
+
+  <section class="card" id="tab-pass" hidden>
+    <h2>パスワード生成</h2>
+    <p class="note">安全な乱数で、推測されにくいパスワードを作ります。</p>
+    <label for="passLen">長さ：<span id="passLenView">16</span> 文字</label>
+    <input type="range" id="passLen" min="6" max="40" value="16" style="width:100%">
+    <div class="checks">
+      <label><input type="checkbox" id="pLower" checked> 小文字</label>
+      <label><input type="checkbox" id="pUpper" checked> 大文字</label>
+      <label><input type="checkbox" id="pNum" checked> 数字</label>
+      <label><input type="checkbox" id="pSym"> 記号</label>
+    </div>
+    <button class="btn" type="button" id="passGen">生成する</button>
+    <button class="btn ghost" type="button" id="passCopy">コピー</button>
+    <div class="result" id="passOut">ここに表示されます</div>
+  </section>
+
+  <section class="card" id="tab-split" hidden>
+    <h2>割り勘計算</h2>
+    <p class="note">飲み会や旅行の精算に。端数の処理も選べます。</p>
+    <div class="row">
+      <div><label for="sTotal">合計金額（円）</label><input type="number" id="sTotal" min="0" inputmode="numeric" placeholder="12800"></div>
+      <div><label for="sPeople">人数</label><input type="number" id="sPeople" min="1" inputmode="numeric" placeholder="4"></div>
+    </div>
+    <label for="sUnit">1人あたりの金額を切り上げる単位</label>
+    <select id="sUnit">
+      <option value="1">1円単位</option>
+      <option value="10">10円単位</option>
+      <option value="100" selected>100円単位</option>
+      <option value="500">500円単位</option>
+      <option value="1000">1000円単位</option>
+    </select>
+    <div class="result" id="splitOut">金額と人数を入力してください</div>
+  </section>
+
+  <section class="card" id="tab-era" hidden>
+    <h2>和暦・西暦変換</h2>
+    <p class="note">書類の記入や履歴書づくりに（明治〜令和に対応）。</p>
+    <label for="eYear">西暦 → 和暦</label>
+    <input type="number" id="eYear" min="1868" inputmode="numeric" placeholder="例：1995">
+    <div class="result" id="eraOut1">西暦を入力してください</div>
+    <label>和暦 → 西暦</label>
+    <div class="row">
+      <select id="eName">
+        <option value="2019">令和</option>
+        <option value="1989">平成</option>
+        <option value="1926">昭和</option>
+        <option value="1912">大正</option>
+        <option value="1868">明治</option>
+      </select>
+      <input type="number" id="eNum" min="1" inputmode="numeric" placeholder="例：7（年）">
+    </div>
+    <div class="result" id="eraOut2">元号と年を入力してください</div>
+  </section>
+
+  <section class="card" id="tab-tax" hidden>
+    <h2>消費税計算</h2>
+    <p class="note">税込・税抜の金額をすぐに計算。1円未満の端数は切り捨てです。</p>
+    <label for="tAmount">金額（円）</label>
+    <input type="number" id="tAmount" min="0" inputmode="numeric" placeholder="例：1980">
+    <div class="row">
+      <div>
+        <label for="tMode">入力した金額は</label>
+        <select id="tMode">
+          <option value="excl">税抜（税込を計算）</option>
+          <option value="incl">税込（税抜を計算）</option>
+        </select>
+      </div>
+      <div>
+        <label for="tRate">税率</label>
+        <select id="tRate">
+          <option value="10">10%（標準）</option>
+          <option value="8">8%（軽減税率）</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="taxOut">金額を入力してください</div>
+  </section>
+
+  <section class="card" id="tab-age" hidden>
+    <h2>年齢計算</h2>
+    <p class="note">生年月日から満年齢と次の誕生日までの日数を計算します。</p>
+    <div class="row">
+      <div><label for="aBirth">生年月日</label><input type="date" id="aBirth"></div>
+      <div><label for="aBase">基準日（変更できます）</label><input type="date" id="aBase"></div>
+    </div>
+    <div class="result" id="ageOut">生年月日を入力してください</div>
+  </section>
+
+  <section class="card" id="tab-days" hidden>
+    <h2>日数計算</h2>
+    <p class="note">2つの日付の間が何日あるかを計算。締め切りや記念日のカウントに。</p>
+    <div class="row">
+      <div><label for="dStart">開始日</label><input type="date" id="dStart"></div>
+      <div><label for="dEnd">終了日</label><input type="date" id="dEnd"></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="dInclude"> 開始日も1日として数える</label>
+    </div>
+    <div class="result" id="daysOut">開始日と終了日を入力してください</div>
+  </section>
+
+  <section class="card" id="tab-unit" hidden>
+    <h2>単位変換</h2><p class="note">長さ・重さ・温度を変換します。</p>
+    <label for="uVal">数値</label><input type="number" id="uVal" inputmode="decimal" placeholder="例：100">
+    <div class="row"><div><label for="uFrom">変換元</label><select id="uFrom">
+      <option value="cm">cm</option><option value="m">m</option><option value="km">km</option><option value="inch">インチ</option>
+      <option value="g">g</option><option value="kg">kg</option><option value="lb">ポンド</option>
+      <option value="c">℃</option><option value="f">℉</option></select></div>
+    <div><label for="uTo">変換先</label><select id="uTo">
+      <option value="m">m</option><option value="cm">cm</option><option value="km">km</option><option value="inch">インチ</option>
+      <option value="kg">kg</option><option value="g">g</option><option value="lb">ポンド</option>
+      <option value="f">℉</option><option value="c">℃</option></select></div></div>
+    <div class="result" id="unitOut">数値を入力してください</div>
+  </section>
+  <section class="card" id="tab-bmi" hidden>
+    <h2>BMI計算</h2><p class="note">身長と体重からBMIと標準体重を計算します。</p>
+    <div class="row"><div><label for="bHeight">身長（cm）</label><input type="number" id="bHeight" inputmode="decimal" placeholder="170"></div>
+    <div><label for="bWeight">体重（kg）</label><input type="number" id="bWeight" inputmode="decimal" placeholder="60"></div></div>
+    <div class="result" id="bmiOut">身長と体重を入力してください</div>
+  </section>
+  <section class="card" id="tab-qr" hidden>
+    <h2>QRコード作成</h2><p class="note">URLや文字をQRコードにします。ブラウザ内だけで生成されます。</p>
+    <label for="qText">URL・文字</label><input type="text" id="qText" placeholder="https://example.com">
+    <button class="btn" type="button" id="qGen">作成する</button>
+    <div class="result" id="qrOut">入力して「作成する」を押してください</div>
+  </section>
+  <section class="card" id="tab-nencho" hidden>
+    <h2>年末調整シミュレーション</h2>
+    <p class="note">給与収入から所得税の目安を計算します。概算です。正確な金額は源泉徴収票・勤務先の計算で確認してください。</p>
+    <label for="nSalary">年間の給与収入（円）</label><input type="number" id="nSalary" inputmode="numeric" placeholder="4000000">
+    <label for="nSocial">社会保険料の年間合計（円）</label><input type="number" id="nSocial" inputmode="numeric" placeholder="560000">
+    <div class="row">
+      <div><label for="nDepend">扶養親族の人数（16歳以上）</label><input type="number" id="nDepend" min="0" inputmode="numeric" placeholder="0"></div>
+      <div><label for="nLife">生命保険料控除額（円）</label><input type="number" id="nLife" min="0" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="checks"><label><input type="checkbox" id="nSpouse"> 配偶者控除あり（38万円）</label></div>
+    <label for="nWithheld">すでに源泉徴収された所得税（円・任意）</label><input type="number" id="nWithheld" inputmode="numeric" placeholder="未入力なら還付額は出ません">
+    <div class="result" id="nenchoOut">給与収入を入力してください</div>
+  </section>
+  <!-- ▼ アフィリエイト欄：下のスクリプト内 AFFILIATE に url を入れると自動で表示されます -->
+  <aside class="aff" id="aff" hidden>
+    <h2>あわせて使いたいサービス<span class="pr">PR</span></h2>
+    <div id="affList"></div>
+    <p>※ この欄には広告（アフィリエイトリンク）が含まれます。</p>
+  </aside>
+
+  <!-- ▼ 広告枠（下）：広告コードを貼り付けたら、下の行の hidden を消してください -->
+  <div class="ad" id="adBottom" hidden>
+    <span class="ad-label">広告</span>
+    <!-- ここに広告コードを貼り付け -->
+  </div>
+</main>
+
+<footer>
+  <p>当サイトは広告およびアフィリエイトプログラムを利用しています。</p>
+  <details>
+    <summary>プライバシーポリシー・免責事項</summary>
+    <p><b>入力内容について</b><br>各ツールに入力された内容は、利用者のブラウザ内でのみ処理され、当サイトのサーバーには送信・保存されません。表示テーマの設定のみ、ブラウザ内に保存されます。</p>
+    <p><b>広告について</b><br>当サイトは第三者配信の広告サービスおよびアフィリエイトプログラムを利用しています。広告配信事業者は、利用者の興味に応じた広告を表示するために Cookie などを使用し、当サイトや他のサイトへのアクセス情報を取得することがあります。Cookie はブラウザの設定で無効にできます。</p>
+    <p><b>アフィリエイトについて</b><br>「PR」と表示された欄のリンクから商品やサービスを申し込まれた場合、当サイトが紹介料を受け取ることがあります。</p>
+    <p><b>免責事項</b><br>計算結果の正確性には注意を払っていますが、内容を保証するものではありません。重要な手続きや契約には、必ず公式の情報をご確認ください。</p>
+    <p><b>運営者・お問い合わせ</b><br>【運営者名】／【連絡先メールアドレスまたはフォームのURL】</p>
+  </details>
+  <p>© べんりツール集</p>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var DAY = 86400000;
+
+  /* ============================================================
+     アフィリエイト設定
+     url に自分のアフィリエイトリンクを入れた項目だけが表示されます。
+     title と desc は自由に書き換え、項目の追加もできます。
+     ============================================================ */
+  var AFFILIATE = {
+    count: [{ title: '文章校正ツール', desc: '誤字脱字や言い回しをまとめてチェック', url: '' }],
+    pass:  [{ title: 'パスワード管理アプリ', desc: '作ったパスワードを安全に保存して自動入力', url: '' }],
+    split: [{ title: '飲食店の予約サイト', desc: '次の集まりのお店探しに', url: '' }],
+    era:   [{ title: '履歴書作成サービス', desc: '入力するだけで履歴書が完成', url: '' }],
+    tax:   [{ title: 'クラウド会計ソフト', desc: '請求書づくりや確定申告をかんたんに', url: '' }],
+    age:   [{ title: '誕生日ギフト', desc: '大切な人への贈り物探しに', url: '' }],
+    days:  [{ title: '手帳・カレンダー', desc: '予定や締め切りの管理に', url: '' }],
+    unit: [], bmi: [], qr: [], nencho: []
+  };
+
+  function renderAff(tab){
+    var list = (AFFILIATE[tab] || []).filter(function(a){ return a.url; });
+    var box = $('affList');
+    box.textContent = '';
+    list.forEach(function(a){
+      var link = document.createElement('a');
+      link.href = a.url;
+      link.target = '_blank';
+      link.rel = 'sponsored noopener noreferrer';
+      var t = document.createElement('b');
+      t.textContent = a.title;
+      var d = document.createElement('span');
+      d.textContent = a.desc;
+      link.appendChild(t);
+      link.appendChild(d);
+      box.appendChild(link);
+    });
+    $('aff').hidden = list.length === 0;
+  }
+
+  /* テーマ */
+  var themeBtn = $('themeBtn');
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️ ライト' : '🌙 ダーク';
+    try { localStorage.setItem('theme', t); } catch(e){}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch(e){}
+  if (!saved) saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(saved);
+  themeBtn.addEventListener('click', function(){
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* タブ */
+  var tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){
+        var on = b === btn;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        $('tab-' + b.dataset.tab).hidden = !on;
+      });
+      renderAff(btn.dataset.tab);
+    });
+  });
+  renderAff('count');
+
+  /* 日付の共通処理 */
+  function parseDate(v){
+    if (!v) return null;
+    var p = v.split('-').map(Number);
+    if (p.length !== 3 || !(p[0] >= 1000) || !p[1] || !p[2]) return null;
+    return p;
+  }
+  function toUTC(p){ return Date.UTC(p[0], p[1] - 1, p[2]); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function todayValue(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function onChange(ids, fn){
+    ids.forEach(function(id){
+      $(id).addEventListener('input', fn);
+      $(id).addEventListener('change', fn);
+    });
+  }
+
+  /* 文字数カウント */
+  var countText = $('countText');
+  function updateCount(){
+    var t = countText.value;
+    var all = Array.from(t.replace(/\r?\n/g, '')).length;
+    var noSpace = Array.from(t.replace(/\s/g, '')).length;
+    $('cAll').textContent = all.toLocaleString();
+    $('cNoSpace').textContent = noSpace.toLocaleString();
+    $('cLines').textContent = t === '' ? 0 : t.split(/\r?\n/).length;
+    $('cPages').textContent = Math.ceil(all / 400);
+  }
+  countText.addEventListener('input', updateCount);
+  $('countClear').addEventListener('click', function(){ countText.value = ''; updateCount(); });
+
+  /* パスワード生成 */
+  var passLen = $('passLen');
+  passLen.addEventListener('input', function(){ $('passLenView').textContent = passLen.value; });
+  function randInt(max){
+    var buf = new Uint32Array(1);
+    var limit = Math.floor(4294967296 / max) * max;
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+  function genPass(){
+    var chars = '';
+    if ($('pLower').checked) chars += 'abcdefghijkmnopqrstuvwxyz';
+    if ($('pUpper').checked) chars += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    if ($('pNum').checked) chars += '23456789';
+    if ($('pSym').checked) chars += '!@#$%&*+-=?';
+    if (!chars) { $('passOut').textContent = '文字の種類を1つ以上選んでください'; return; }
+    var out = '';
+    for (var i = 0; i < Number(passLen.value); i++) out += chars.charAt(randInt(chars.length));
+    $('passOut').textContent = out;
+  }
+  $('passGen').addEventListener('click', genPass);
+  $('passCopy').addEventListener('click', function(){
+    var btn = this, text = $('passOut').textContent;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      setTimeout(function(){ btn.textContent = 'コピー'; }, 1500);
+    });
+  });
+  genPass();
+
+  /* 割り勘 */
+  function updateSplit(){
+    var total = Number($('sTotal').value), people = Math.floor(Number($('sPeople').value)), unit = Number($('sUnit').value);
+    var out = $('splitOut');
+    if (!(total > 0) || !(people >= 1)) { out.textContent = '金額と人数を入力してください'; return; }
+    var per = Math.ceil(total / people / unit) * unit;
+    var extra = per * people - total;
+    out.innerHTML = '1人あたり <strong>' + per.toLocaleString() + '</strong> 円' +
+      '<br>集まる金額：' + (per * people).toLocaleString() + ' 円' +
+      (extra > 0 ? '（おつり ' + extra.toLocaleString() + ' 円）' : '（ぴったり）');
+  }
+  ['sTotal','sPeople','sUnit'].forEach(function(id){ $(id).addEventListener('input', updateSplit); });
+
+  /* 和暦・西暦 */
+  var eras = [
+    {name:'明治', start:1868, end:1912},
+    {name:'大正', start:1912, end:1926},
+    {name:'昭和', start:1926, end:1989},
+    {name:'平成', start:1989, end:2019},
+    {name:'令和', start:2019, end:null}
+  ];
+  function eraLabel(e, y){ var n = y - e.start + 1; return e.name + (n === 1 ? '元' : n) + '年'; }
+  $('eYear').addEventListener('input', function(){
+    var y = Math.floor(Number(this.value)), out = $('eraOut1');
+    if (!this.value) { out.textContent = '西暦を入力してください'; return; }
+    if (y < 1868) { out.textContent = '1868年（明治元年）以降に対応しています'; return; }
+    var hits = eras.filter(function(e){ return y >= e.start && (e.end === null || y <= e.end); });
+    out.innerHTML = '<strong>' + hits.map(function(e){ return eraLabel(e, y); }).join(' / ') + '</strong>' +
+      (hits.length > 1 ? '<br><small>改元の年のため、日付によって元号が変わります</small>' : '');
+  });
+  function updateEra2(){
+    var start = Number($('eName').value), n = Math.floor(Number($('eNum').value)), out = $('eraOut2');
+    if (!(n >= 1)) { out.textContent = '元号と年を入力してください'; return; }
+    var era = eras.filter(function(e){ return e.start === start; })[0];
+    var y = start + n - 1;
+    if (era.end !== null && y > era.end) { out.textContent = era.name + 'は' + (era.end - era.start + 1) + '年までです'; return; }
+    out.innerHTML = '西暦 <strong>' + y + '</strong> 年';
+  }
+  $('eName').addEventListener('input', updateEra2);
+  $('eNum').addEventListener('input', updateEra2);
+
+  /* 消費税 */
+  function updateTax(){
+    var amount = Math.floor(Number($('tAmount').value)), rate = Number($('tRate').value), out = $('taxOut');
+    if (!(amount > 0)) { out.textContent = '金額を入力してください'; return; }
+    var excl, incl, tax;
+    if ($('tMode').value === 'excl') {
+      tax = Math.floor(amount * rate / 100);
+      excl = amount;
+      incl = amount + tax;
+      out.innerHTML = '税込 <strong>' + incl.toLocaleString() + '</strong> 円' +
+        '<br>税抜：' + excl.toLocaleString() + ' 円 ／ 消費税：' + tax.toLocaleString() + ' 円';
+    } else {
+      tax = Math.floor(amount * rate / (100 + rate));
+      incl = amount;
+      excl = amount - tax;
+      out.innerHTML = '税抜 <strong>' + excl.toLocaleString() + '</strong> 円' +
+        '<br>税込：' + incl.toLocaleString() + ' 円 ／ 消費税：' + tax.toLocaleString() + ' 円';
+    }
+  }
+  onChange(['tAmount','tMode','tRate'], updateTax);
+
+  /* 年齢計算 */
+  $('aBase').value = todayValue();
+  function updateAge(){
+    var b = parseDate($('aBirth').value), t = parseDate($('aBase').value), out = $('ageOut');
+    if (!b) { out.textContent = '生年月日を入力してください'; return; }
+    if (!t) { out.textContent = '基準日を入力してください'; return; }
+    var bUTC = toUTC(b), tUTC = toUTC(t);
+    if (bUTC > tUTC) { out.textContent = '生年月日は基準日より前の日付にしてください'; return; }
+    var age = t[0] - b[0];
+    if (t[1] < b[1] || (t[1] === b[1] && t[2] < b[2])) age--;
+    var next = Date.UTC(t[0], b[1] - 1, b[2]);
+    if (next < tUTC) next = Date.UTC(t[0] + 1, b[1] - 1, b[2]);
+    var until = Math.round((next - tUTC) / DAY);
+    var lived = Math.round((tUTC - bUTC) / DAY);
+    out.innerHTML = '満 <strong>' + age + '</strong> 歳' +
+      '<br>' + (until === 0 ? '🎂 基準日が誕生日です' : '次の誕生日まで あと ' + until.toLocaleString() + ' 日') +
+      '<br>生まれてから ' + lived.toLocaleString() + ' 日';
+  }
+  onChange(['aBirth','aBase'], updateAge);
+
+  /* 日数計算 */
+  function updateDays(){
+    var s = parseDate($('dStart').value), e = parseDate($('dEnd').value), out = $('daysOut');
+    if (!s || !e) { out.textContent = '開始日と終了日を入力してください'; return; }
+    var diff = Math.round((toUTC(e) - toUTC(s)) / DAY);
+    var days = Math.abs(diff) + ($('dInclude').checked ? 1 : 0);
+    var weeks = Math.floor(days / 7), rest = days % 7;
+    out.innerHTML = '<strong>' + days.toLocaleString() + '</strong> 日' +
+      '<br>' + weeks.toLocaleString() + ' 週間と ' + rest + ' 日' +
+      (diff < 0 ? '<br><small>終了日が開始日より前のため、さかのぼった日数です</small>' : '');
+  }
+  onChange(['dStart','dEnd','dInclude'], updateDays);
+
+  /* ハッシュでタブを開く */
+  function openTab(name){
+    var btn=document.querySelector('.tabs button[data-tab="'+name+'"]');
+    if(btn) btn.click();
+  }
+  tabs.forEach(function(btn){ btn.addEventListener('click',function(){ history.replaceState(null,'','#'+btn.dataset.tab); }); });
+  if(location.hash) openTab(location.hash.slice(1));
+
+  /* 単位変換 */
+  var units={cm:['len',0.01],m:['len',1],km:['len',1000],inch:['len',0.0254],g:['w',0.001],kg:['w',1],lb:['w',0.45359237]};
+  function updateUnit(){
+    var v=Number($('uVal').value),f=$('uFrom').value,t=$('uTo').value,out=$('unitOut');
+    if($('uVal').value===''){out.textContent='数値を入力してください';return;}
+    var r;
+    if((f==='c'||f==='f')&&(t==='c'||t==='f')){ r=f===t?v:(f==='c'?v*9/5+32:(v-32)*5/9); }
+    else if(units[f]&&units[t]&&units[f][0]===units[t][0]){ r=v*units[f][1]/units[t][1]; }
+    else{ out.textContent='同じ種類の単位を選んでください';return; }
+    out.innerHTML='<strong>'+Number(r.toFixed(6)).toLocaleString()+'</strong> '+t;
+  }
+  onChange(['uVal','uFrom','uTo'],updateUnit);
+
+  /* BMI */
+  function updateBmi(){
+    var h=Number($('bHeight').value)/100,w=Number($('bWeight').value),out=$('bmiOut');
+    if(!(h>0)||!(w>0)){out.textContent='身長と体重を入力してください';return;}
+    var bmi=w/(h*h),std=22*h*h;
+    var label=bmi<18.5?'低体重':bmi<25?'普通体重':bmi<30?'肥満（1度）':'肥満（2度以上）';
+    out.innerHTML='BMI <strong>'+bmi.toFixed(1)+'</strong>（'+label+'）<br>標準体重：'+std.toFixed(1)+' kg';
+  }
+  onChange(['bHeight','bWeight'],updateBmi);
+
+  /* QR */
+  $('qGen').addEventListener('click',function(){
+    var text=$('qText').value.trim(),out=$('qrOut');
+    if(!text){out.textContent='URL・文字を入力してください';return;}
+    out.textContent='生成中…';
+    var img=new Image(); img.alt='QRコード'; img.width=220; img.height=220;
+    img.onload=function(){out.textContent='';out.appendChild(img);};
+    img.onerror=function(){out.textContent='生成に失敗しました';};
+    img.src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(text);
+  });
+
+  /* 年末調整（概算） */
+  function salaryDeduction(sal){
+    if(sal<=1625000) return 550000;
+    if(sal<=1800000) return sal*0.4-100000;
+    if(sal<=3600000) return sal*0.3+80000;
+    if(sal<=6600000) return sal*0.2+440000;
+    if(sal<=8500000) return sal*0.1+1100000;
+    return 1950000;
+  }
+  function incomeTax(taxable){
+    var brackets=[[1950000,0.05,0],[3300000,0.10,97500],[6950000,0.20,427500],[9000000,0.23,636000],[18000000,0.33,1536000],[40000000,0.40,2796000],[Infinity,0.45,4796000]];
+    for(var i=0;i<brackets.length;i++){ if(taxable<=brackets[i][0]) return Math.max(0,taxable*brackets[i][1]-brackets[i][2]); }
+    return 0;
+  }
+  function updateNencho(){
+    var sal=Number($('nSalary').value),out=$('nenchoOut');
+    if(!(sal>0)){out.textContent='給与収入を入力してください';return;}
+    var ded=salaryDeduction(sal);
+    var income=Math.max(0,sal-ded);
+    var basic=sal<=24000000?480000:sal<=24500000?320000:sal<=25000000?160000:0;
+    var other=basic+Number($('nSocial').value||0)+Math.floor(Number($('nDepend').value||0))*380000+Math.min(120000,Number($('nLife').value||0))+($('nSpouse').checked?380000:0);
+    var taxable=Math.max(0,Math.floor((income-other)/1000)*1000);
+    var tax=Math.floor(incomeTax(taxable)*1.021/100)*100;
+    var html='所得税の目安 <strong>'+tax.toLocaleString()+'</strong> 円<br>給与所得：'+income.toLocaleString()+' 円（給与所得控除 '+Math.floor(ded).toLocaleString()+' 円）<br>課税所得：'+taxable.toLocaleString()+' 円';
+    if($('nWithheld').value!==''){
+      var diff=Number($('nWithheld').value)-tax;
+      html+='<br>'+(diff>0?'還付の目安：'+diff.toLocaleString()+' 円':diff<0?'追加徴収の目安：'+(-diff).toLocaleString()+' 円':'還付・追加徴収なし');
+    }
+    out.innerHTML=html;
+  }
+  onChange(['nSalary','nSocial','nDepend','nLife','nSpouse','nWithheld'],updateNencho);
+})();
+</script>
+</body>
+</html>
