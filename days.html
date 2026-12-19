@@ -74,6 +74,8 @@ footer a{color:var(--main)}
     <button type="button" role="tab" data-tab="bmi" aria-selected="false">BMI計算</button>
     <button type="button" role="tab" data-tab="qr" aria-selected="false">QRコード作成</button>
     <button type="button" role="tab" data-tab="nencho" aria-selected="false">年末調整</button>
+    <button type="button" role="tab" data-tab="tedori" aria-selected="false">手取り計算</button>
+    <button type="button" role="tab" data-tab="furusato" aria-selected="false">ふるさと納税</button>
   </div>
 
   <!-- ▼ 広告枠（上）：広告コードを貼り付けたら、下の行の hidden を消してください -->
@@ -234,6 +236,18 @@ footer a{color:var(--main)}
     <label for="nWithheld">すでに源泉徴収された所得税（円・任意）</label><input type="number" id="nWithheld" inputmode="numeric" placeholder="未入力なら還付額は出ません">
     <div class="result" id="nenchoOut">給与収入を入力してください</div>
   </section>
+  <section class="card" id="tab-tedori" hidden>
+    <h2>手取り計算</h2><p class="note">年収から手取りの目安を計算します（独身・扶養なし想定の概算）。</p>
+    <label for="tSalary">年収（円）</label><input type="number" id="tSalary" inputmode="numeric" placeholder="4000000">
+    <div class="result" id="tedoriOut">年収を入力してください</div>
+  </section>
+  <section class="card" id="tab-furusato" hidden>
+    <h2>ふるさと納税 上限額シミュレーション</h2><p class="note">自己負担2,000円で済む寄付上限の目安です（概算）。</p>
+    <label for="fSalary">年収（円）</label><input type="number" id="fSalary" inputmode="numeric" placeholder="5000000">
+    <div class="row"><div><label for="fDepend">扶養人数</label><input type="number" id="fDepend" min="0" inputmode="numeric" placeholder="0"></div>
+    <div><label for="checks"><input type="checkbox" id="fSpouse"> 配偶者控除あり</label></div></div>
+    <div class="result" id="furusatoOut">年収を入力してください</div>
+  </section>
   <!-- ▼ アフィリエイト欄：下のスクリプト内 AFFILIATE に url を入れると自動で表示されます -->
   <aside class="aff" id="aff" hidden>
     <h2>あわせて使いたいサービス<span class="pr">PR</span></h2>
@@ -279,7 +293,7 @@ footer a{color:var(--main)}
     tax:   [{ title: 'クラウド会計ソフト', desc: '請求書づくりや確定申告をかんたんに', url: '' }],
     age:   [{ title: '誕生日ギフト', desc: '大切な人への贈り物探しに', url: '' }],
     days:  [{ title: '手帳・カレンダー', desc: '予定や締め切りの管理に', url: '' }],
-    unit: [], bmi: [], qr: [], nencho: []
+    unit: [], bmi: [], qr: [], nencho: [], tedori: [], furusato: []
   };
 
   function renderAff(tab){
@@ -564,6 +578,36 @@ footer a{color:var(--main)}
     out.innerHTML=html;
   }
   onChange(['nSalary','nSocial','nDepend','nLife','nSpouse','nWithheld'],updateNencho);
+
+  function residentTax(sal,depend,spouse){
+    var income=Math.max(0,sal-salaryDeduction(sal));
+    var ded=430000+Math.floor(sal*0.14)+depend*330000+(spouse?330000:0);
+    return Math.max(0,Math.floor((income-ded)/1000)*1000*0.10-2500);
+  }
+  function updateTedori(){
+    var sal=Number($('tSalary').value),out=$('tedoriOut');
+    if(!(sal>0)){out.textContent='年収を入力してください';return;}
+    var social=Math.floor(sal*0.14);
+    var income=Math.max(0,sal-salaryDeduction(sal));
+    var taxable=Math.max(0,Math.floor((income-480000-social)/1000)*1000);
+    var tax=Math.floor(incomeTax(taxable)*1.021/100)*100;
+    var res=residentTax(sal,0,false);
+    var net=sal-social-tax-res;
+    out.innerHTML='手取りの目安 <strong>'+net.toLocaleString()+'</strong> 円（月あたり約 '+Math.floor(net/12).toLocaleString()+' 円）<br>社会保険料 約'+social.toLocaleString()+'円／所得税 約'+tax.toLocaleString()+'円／住民税 約'+res.toLocaleString()+'円';
+  }
+  onChange(['tSalary'],updateTedori);
+  function updateFurusato(){
+    var sal=Number($('fSalary').value),out=$('furusatoOut');
+    if(!(sal>0)){out.textContent='年収を入力してください';return;}
+    var dep=Math.floor(Number($('fDepend').value||0)),sp=$('fSpouse').checked;
+    var res=residentTax(sal,dep,sp);
+    var income=Math.max(0,sal-salaryDeduction(sal));
+    var taxable=Math.max(0,income-480000-Math.floor(sal*0.14)-dep*380000-(sp?380000:0));
+    var rate=taxable<=1950000?0.05:taxable<=3300000?0.10:taxable<=6950000?0.20:taxable<=9000000?0.23:0.33;
+    var limit=Math.floor(res*0.2/(0.9-rate*1.021))+2000;
+    out.innerHTML='上限の目安 <strong>'+limit.toLocaleString()+'</strong> 円<br>住民税所得割 約'+res.toLocaleString()+'円として計算';
+  }
+  onChange(['fSalary','fDepend','fSpouse'],updateFurusato);
 })();
 </script>
 </body>
