@@ -81,9 +81,9 @@ footer a{color:var(--main)}
     <button type="button" role="tab" data-tab="nencho" aria-selected="false">年末調整</button>
     <button type="button" role="tab" data-tab="tedori" aria-selected="false">手取り計算</button>
     <button type="button" role="tab" data-tab="furusato" aria-selected="false">ふるさと納税</button>
-    <button type="button" onclick="location.href='loan.html'">ローン返済計算</button>
-    <button type="button" onclick="location.href='jikyu.html'">時給計算</button>
-    <button type="button" onclick="location.href='percent.html'">割合計算</button>
+    <button type="button" data-tab="loan" aria-selected="false">ローン返済計算</button>
+    <button type="button" data-tab="jikyu" aria-selected="false">時給計算</button>
+    <button type="button" data-tab="percent" aria-selected="false">割合計算</button>
   </div>
 
   <!-- ▼ 広告枠（上）：広告コードを貼り付けたら、下の行の hidden を消してください -->
@@ -302,7 +302,7 @@ footer a{color:var(--main)}
     tax:   [{ title: 'クラウド会計ソフト', desc: '請求書づくりや確定申告をかんたんに', url: '' }],
     age:   [{ title: '誕生日ギフト', desc: '大切な人への贈り物探しに', url: '' }],
     days:  [{ title: '手帳・カレンダー', desc: '予定や締め切りの管理に', url: '' }],
-    unit: [], bmi: [], qr: [], nencho: [], tedori: [], furusato: []
+    unit: [], bmi: [], qr: [], nencho: [], tedori: [], furusato: [], loan: [], jikyu: [], percent: []
   };
 
   function renderAff(tab){
@@ -617,6 +617,21 @@ footer a{color:var(--main)}
     out.innerHTML='上限の目安 <strong>'+limit.toLocaleString()+'</strong> 円<br>住民税所得割 約'+res.toLocaleString()+'円として計算';
   }
   onChange(['fSalary','fDepend','fSpouse'],updateFurusato);
+
+  function updateLoan(){var P=Number($('lP').value),R=Number($('lR').value)/100/12,N=Number($('lY').value)*12,out=$('loanOut');
+    if(!(P>0)||!(N>0)){out.textContent='借入額と返済期間を入力してください';return;}
+    var m=R?P*R/(1-Math.pow(1+R,-N)):P/N;
+    out.innerHTML='毎月の返済額 <strong>'+Math.round(m).toLocaleString()+'</strong> 円<br>返済総額：'+Math.round(m*N).toLocaleString()+' 円（利息 '+(Math.round(m*N)-P).toLocaleString()+' 円）';}
+  onChange(['lP','lR','lY'],updateLoan);updateLoan();
+  function updateJikyu(){var pay=Number($('jPay').value),h=Number($('jHours').value),d=Number($('jDays').value),out=$('jikyuOut');
+    var total=$('jType').value==='month'?h*d:h;
+    if(!(pay>0)||!(total>0)){out.textContent='給与と労働時間を入力してください';return;}
+    out.innerHTML='時給換算 <strong>'+Math.round(pay/total).toLocaleString()+'</strong> 円';}
+  onChange(['jPay','jType','jHours','jDays'],updateJikyu);updateJikyu();
+  function updatePercent(){var a=Number($('pcA').value),b=Number($('pcB').value),out=$('percentOut');
+    if(!b){out.textContent='数値Bを入力してください';return;}
+    out.innerHTML='AはBの <strong>'+(a/b*100).toFixed(1)+'%</strong><br>Bの'+a+'%は '+(b*a/100).toLocaleString()+'<br>A→Bの増減率：'+((b-a)/a*100).toFixed(1)+'%';}
+  onChange(['pcA','pcB'],updatePercent);updatePercent();
 })();
 </script>
 </body>
