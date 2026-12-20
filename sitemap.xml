@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://benri-tools-jp.github.io/benri-tools/</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/count.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/password.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/split.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/era.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/tax.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/age.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/days.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/unit.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/bmi.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/qr.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/nencho.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/tedori.html</loc></url>
-<url><loc>https://benri-tools-jp.github.io/benri-tools/furusato.html</loc></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/count.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/password.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/split.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/era.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/tax.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/age.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/days.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/unit.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/bmi.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/qr.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/nencho.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/tedori.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/furusato.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/loan.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/jikyu.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://benri-tools-jp.github.io/benri-tools/percent.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
