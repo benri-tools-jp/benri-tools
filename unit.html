@@ -81,9 +81,9 @@ footer a{color:var(--main)}
     <button type="button" role="tab" data-tab="nencho" aria-selected="false">年末調整</button>
     <button type="button" role="tab" data-tab="tedori" aria-selected="false">手取り計算</button>
     <button type="button" role="tab" data-tab="furusato" aria-selected="false">ふるさと納税</button>
-    <button type="button" data-tab="loan" aria-selected="false">ローン返済計算</button>
-    <button type="button" data-tab="jikyu" aria-selected="false">時給計算</button>
-    <button type="button" data-tab="percent" aria-selected="false">割合計算</button>
+    <button type="button" role="tab" data-tab="loan" aria-selected="false">ローン返済計算</button>
+    <button type="button" role="tab" data-tab="jikyu" aria-selected="false">時給計算</button>
+    <button type="button" role="tab" data-tab="percent" aria-selected="false">割合計算</button>
   </div>
 
   <!-- ▼ 広告枠（上）：広告コードを貼り付けたら、下の行の hidden を消してください -->
@@ -255,6 +255,27 @@ footer a{color:var(--main)}
     <div class="row"><div><label for="fDepend">扶養人数</label><input type="number" id="fDepend" min="0" inputmode="numeric" placeholder="0"></div>
     <div><label for="checks"><input type="checkbox" id="fSpouse"> 配偶者控除あり</label></div></div>
     <div class="result" id="furusatoOut">年収を入力してください</div>
+  </section>
+  <section class="card" id="tab-loan" hidden>
+    <h2>ローン返済計算</h2><p class="note">借入額・金利・返済期間から、毎月の返済額の目安を計算します（元利均等返済の概算）。</p>
+    <label for="lP">借入額（円）</label><input type="number" id="lP" inputmode="numeric" value="3000000">
+    <div class="row"><div><label for="lR">金利（年利％）</label><input type="number" id="lR" inputmode="decimal" step="0.1" value="3"></div>
+    <div><label for="lY">返済期間（年）</label><input type="number" id="lY" inputmode="numeric" value="5"></div></div>
+    <div class="result" id="loanOut"></div>
+  </section>
+  <section class="card" id="tab-jikyu" hidden>
+    <h2>時給計算</h2><p class="note">給与と労働時間から、時給換算の目安を計算します。</p>
+    <label for="jPay">給与（円）</label><input type="number" id="jPay" inputmode="numeric" value="250000">
+    <label for="jType">給与の種類</label><select id="jType"><option value="month" selected>月給</option><option value="day">日給</option></select>
+    <div class="row"><div><label for="jHours">1日の労働時間（時間）</label><input type="number" id="jHours" inputmode="decimal" step="0.5" value="8"></div>
+    <div><label for="jDays">月の労働日数（日）</label><input type="number" id="jDays" inputmode="numeric" value="20"></div></div>
+    <div class="result" id="jikyuOut"></div>
+  </section>
+  <section class="card" id="tab-percent" hidden>
+    <h2>割合・パーセント計算</h2><p class="note">数値Aと数値Bの割合・増減率を計算します。</p>
+    <div class="row"><div><label for="pcA">数値A</label><input type="number" id="pcA" inputmode="decimal" value="30"></div>
+    <div><label for="pcB">数値B</label><input type="number" id="pcB" inputmode="decimal" value="200"></div></div>
+    <div class="result" id="percentOut"></div>
   </section>
   <section class="seo"><h2>無料で使える便利ツール一覧</h2><p>登録不要で、入力内容はブラウザ内だけで処理されます。各ツールのページから直接開けます。</p><ul><li><a href="count.html">文字数カウント</a></li><li><a href="password.html">パスワード生成</a></li><li><a href="split.html">割り勘計算</a></li><li><a href="era.html">和暦・西暦変換</a></li><li><a href="tax.html">消費税計算</a></li><li><a href="age.html">年齢計算</a></li><li><a href="days.html">日数計算</a></li><li><a href="unit.html">単位変換</a></li><li><a href="bmi.html">BMI計算</a></li><li><a href="qr.html">QRコード作成</a></li><li><a href="nencho.html">年末調整シミュレーション</a></li><li><a href="tedori.html">手取り計算</a></li><li><a href="furusato.html">ふるさと納税 上限額シミュレーション</a></li><li><a href="loan.html">ローン返済計算</a></li><li><a href="jikyu.html">時給計算</a></li><li><a href="percent.html">割合・パーセント計算</a></li></ul></section>
 <!-- ▼ アフィリエイト欄：下のスクリプト内 AFFILIATE に url を入れると自動で表示されます -->
@@ -521,6 +542,7 @@ footer a{color:var(--main)}
   }
   tabs.forEach(function(btn){ btn.addEventListener('click',function(){ history.replaceState(null,'','#'+btn.dataset.tab); }); });
   if(location.hash) openTab(location.hash.slice(1));
+  else { var page=location.pathname.split('/').pop().replace('.html',''); var map={password:'pass'}; if(page&&page!=='index') openTab(map[page]||page); }
 
   /* 単位変換 */
   var units={cm:['len',0.01],m:['len',1],km:['len',1000],inch:['len',0.0254],g:['w',0.001],kg:['w',1],lb:['w',0.45359237]};
@@ -630,6 +652,7 @@ footer a{color:var(--main)}
   onChange(['jPay','jType','jHours','jDays'],updateJikyu);updateJikyu();
   function updatePercent(){var a=Number($('pcA').value),b=Number($('pcB').value),out=$('percentOut');
     if(!b){out.textContent='数値Bを入力してください';return;}
+    if(!a){out.innerHTML='AはBの <strong>0.0%</strong><br>Bの0%は 0';return;}
     out.innerHTML='AはBの <strong>'+(a/b*100).toFixed(1)+'%</strong><br>Bの'+a+'%は '+(b*a/100).toLocaleString()+'<br>A→Bの増減率：'+((b-a)/a*100).toFixed(1)+'%';}
   onChange(['pcA','pcB'],updatePercent);updatePercent();
 })();
